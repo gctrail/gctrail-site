@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr"><head><script>google={script:{run:{withSuccessHandler:o=>({withFailureHandler:n=>({api:(...a)=>{fetch('https://script.google.com/macros/s/AKfycbykn3DL1tssrFxFqmBFwWpUByDjfpBGXchAxLV4qERZZ4KrzYqsPlXZWtz0spq-hYTiaw/exec',{method:'POST',credentials:'omit',body:JSON.stringify(a)}).then(r=>r.text()).then(t=>{JSON.parse(t);return t}).then(o,n)}})})}}}</script><meta charset="utf-8"><title>Calendrier 2027 balade moto</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c1322);--card:light-dark(#fff,#2a1d33);--ink:light-dark(#2a1430,#fbeef0);--soft:light-dark(#6d5570,#c9b2cc);--line:light-dark(#ead9df,#46324f);--wine:#5a1a4a;--hot:light-dark(#d62b45,#ff6b7c);--tint:light-dark(#fff0ea,#35223c);--yes:light-dark(#0b7a4b,#4fd69a);--may:light-dark(#8f5a00,#ffc64d);--no:light-dark(#a3283a,#ff98a4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Overpass,"Trebuchet MS",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(38px,6.4vw,76px);font-weight:900;line-height:1;letter-spacing:-.02em;color:#fff;max-width:9em}
+h2{font-size:clamp(28px,4vw,40px);font-weight:900;line-height:1.05}h3{font-size:22px;font-weight:800;line-height:1.15}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;border:0;border-radius:10px;background:none}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input,textarea,select{width:100%;min-height:44px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+textarea{resize:vertical}
+.hero{position:relative;background:#5a1a4a;min-height:min(620px,86vh);display:flex;overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero .in{position:relative;margin-block:0;width:100%;padding-top:clamp(28px,5vw,60px);display:flex;flex-direction:column;align-items:flex-start;gap:18px}
+.next{color:#fff;font-size:19px;font-weight:600;max-width:24em}.next b{font-weight:900}
+.go{background:#ffd23f;color:#2a1430;font-weight:800;padding:8px 20px}.go:hover{background:#ffe07a}
+.year{background:var(--wine);color:#fff;padding-block:22px 26px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.months button{color:#fff;font-weight:800;padding:8px 2px;border-radius:8px;display:flex;flex-direction:column;align-items:center;gap:6px;justify-content:flex-start}
+.months button:not(:disabled):hover{background:#ffffff26}.months button:disabled{opacity:.45;cursor:default}
+.months i{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;min-height:10px}.months i u{width:10px;height:10px;border-radius:50%;background:#ff8a5c}.months i u.o{background:#ffd23f}
+.key{font-size:14px;margin-top:8px}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:8px}
+.bar .in{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.chip{padding:6px 14px;border:1.5px solid var(--line);font-weight:600}.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.me{margin-left:auto;font-weight:800;padding:6px 14px;background:var(--tint)}
+.month{padding-top:40px;scroll-margin-top:44px}.month h2{margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:22px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.pic{position:relative;height:150px}.pic svg{width:100%;height:100%;display:block}
+.borne{position:absolute;left:16px;bottom:-1px;width:96px;border-radius:48px 48px 0 0;background:#fff;color:#2a1430;text-align:center;overflow:hidden;box-shadow:6px 0 0 #0002}
+.borne b{display:block;height:34px;background:#d62b45;color:#fff;font-size:13px;font-weight:800;line-height:42px}.borne.b2 b{background:#ffd23f;color:#2a1430}
+.borne strong{display:block;font-size:25px;font-weight:900;line-height:1;padding-top:10px;white-space:nowrap}.borne span{display:block;font-size:14px;font-weight:800;padding-bottom:7px}
+.body{padding:16px;display:grid;gap:10px}.meta{color:var(--soft);font-size:15px}
+.warn{font-size:15px;font-weight:600;color:var(--no)}
+.vote{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.vote button{border:1.5px solid var(--line);font-weight:800;font-size:14px;line-height:1.15;padding:6px 4px}
+.vote button:hover{border-color:currentColor}
+.vote [data-v=o][aria-pressed=true]{background:#0b7a4b;border-color:#0b7a4b;color:#fff}.vote [data-v=p][aria-pressed=true]{background:#ffd23f;border-color:#ffd23f;color:#2a1430}.vote [data-v=n][aria-pressed=true]{background:#a3283a;border-color:#a3283a;color:#fff}
+.who{font-size:15px;display:grid;gap:2px}.who b{font-weight:800}.who .o b{color:var(--yes)}.who .p b{color:var(--may)}.who .n b{color:var(--no)}
+.row{display:flex;gap:6px;justify-content:space-between;border-top:1px solid var(--line);margin:4px -16px -16px;padding:4px 10px}
+.lk{font-weight:800;padding:6px;font-size:15px}.lk:hover{color:var(--hot)}
+.talk{display:grid;gap:10px;background:var(--tint);margin:16px -16px -16px;padding:14px 16px}
+.msgs{display:grid;gap:10px;max-height:340px;overflow:auto}.msg{overflow-wrap:anywhere}.msg b{font-weight:800}.msg time{font-size:13px;color:var(--soft);margin-left:6px}.msg p{white-space:pre-wrap}
+.msg button{min-height:28px;font-size:13px;color:var(--soft);text-decoration:underline;padding:0 6px}
+.say{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:end}
+.send{background:var(--ink);color:var(--bg);font-weight:800;padding:8px 18px}
+.club{margin-top:64px;background:var(--wine);color:#fff;padding-block:44px 56px}
+.club .two{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px;margin-top:0}
+.club .box{background:var(--bg);color:var(--ink);border-radius:18px;padding:18px;display:grid;gap:14px}.club .msgs{max-height:420px}
+.club p.l{margin-top:12px;max-width:32em}
+.av{width:28px;height:28px;border-radius:50%;object-fit:cover;flex:none;display:inline-grid;place-items:center;background:var(--wine);color:#fff;font-weight:900;font-size:14px;line-height:1}
+.who div{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}.who span{display:inline-flex;align-items:center;gap:5px;font-weight:600}
+.pic .av{position:absolute;left:124px;bottom:10px;width:56px;height:56px}
+.who span.av{display:inline-grid;gap:0;font-weight:900}
+.msg{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px}.msg .av{width:36px;height:36px;font-size:17px}
+.me{display:inline-flex;align-items:center;gap:8px}a.lk{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.crew{margin-top:64px}.riders{display:flex;flex-wrap:wrap;gap:28px 36px;margin-top:22px}.riders div{width:132px;text-align:center;line-height:1.3}.riders .av{width:112px;height:112px;font-size:46px;border:5px solid #ffd23f;margin-bottom:8px}.riders b{display:block;font-size:19px;font-weight:800}.riders p{font-size:15px;color:var(--soft);overflow-wrap:anywhere}
+.ph{display:flex;gap:16px;align-items:center}.ph .av{width:88px;height:88px;font-size:38px}.ph input{padding:8px;font-size:14px}
+.pic{cursor:pointer}h3 button{min-height:0;padding:0;font:inherit;text-align:left;border-radius:4px}h3 button:hover{color:var(--hot);text-decoration:underline}
+.see{background:var(--tint);font-weight:800;padding:8px 14px;display:flex;justify-content:space-between;gap:10px;align-items:center;text-align:left}.see:hover{outline:2px solid var(--hot)}
+#df{width:min(920px,calc(100vw - 20px));max-height:calc(100dvh - 24px);padding:0;overflow:auto}#df>.pic{height:170px;cursor:default}#df .x{position:absolute;right:12px;top:12px;background:#2a1430;color:#fff;font-weight:800;padding:6px 16px}
+.fi{padding:22px clamp(16px,3vw,30px) 30px;display:grid;gap:28px}.fi h2{margin:0;font-size:clamp(28px,4vw,38px)}.fi h3{margin-bottom:12px}.fi ul{margin:0;padding-left:20px;display:grid;gap:6px;overflow-wrap:anywhere}
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px 24px}.nums b{display:block;font-size:clamp(24px,3.4vw,32px);font-weight:900;line-height:1.1}.nums span{font-size:15px;color:var(--soft)}
+.map{background:var(--tint);border-radius:14px;padding:10px}.map svg{display:block;width:100%;height:auto;max-height:560px}.map text{font:700 13px Overpass,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--tint);stroke-width:4px}
+.et{display:grid;gap:18px}.et>div{border-left:6px solid var(--c);padding-left:14px;display:grid;gap:4px;overflow-wrap:anywhere}.et b{font-weight:800;font-size:18px}.et .k{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}.et p{white-space:pre-line}
+.ho{display:grid;gap:12px}.ho>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:start;border-top:1px solid var(--line);padding-top:12px}.ho b{font-weight:800}.bk{border:1.5px solid var(--no);color:var(--no);font-weight:800;padding:6px 12px;font-size:15px}.bk[aria-pressed=true]{background:#0b7a4b;border-color:#0b7a4b;color:#fff}
+.bu{display:grid;gap:10px}.bu div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}.bu i{grid-column:1/-1;height:10px;border-radius:5px;background:#ff8a5c}.bu .t{font-weight:900;font-size:20px;border-top:2px solid var(--ink);padding-top:8px}
+.ed fieldset{border:1.5px solid var(--line);border-radius:14px;padding:14px;margin:0;display:grid;gap:12px}.ed legend{font-weight:800;font-size:19px;padding:0 6px}.ed .r{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;border-bottom:1px solid var(--line);padding-bottom:12px}.ed .w6{grid-column:span 6}.ed .w2{grid-column:span 2}.ed .w4{grid-column:span 4}.ed .r .lk{grid-column:span 6;justify-self:end}
+.foot{position:sticky;bottom:0;background:var(--card);padding:10px 0;border-top:1px solid var(--line)}
+.none{padding:40px 0;color:var(--soft);font-size:18px}
+dialog{border:0;border-radius:18px;padding:24px;width:min(480px,calc(100vw - 32px));background:var(--card);color:var(--ink)}dialog::backdrop{background:#2a1430b0}
+dialog form,.pick{display:grid;gap:12px}dialog h2{font-size:28px;margin-bottom:14px}label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.d2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.act{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.pick button{border:1.5px solid var(--line);font-weight:800;text-align:left;padding:8px 14px}.pick button:hover{border-color:var(--hot)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#2a1430;color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;max-width:calc(100vw - 32px);z-index:20;border:1px solid #fff5}
+@media(max-width:720px){.club .two{grid-template-columns:minmax(0,1fr)}.months{grid-template-columns:repeat(6,minmax(0,1fr))}.me{margin-left:0}.hero{min-height:560px}.bar{position:static}}
+body[data-voir] :is(.go,.bar,.crew,#discussion,.vote,[data-talk],[data-edit],.foot){display:none!important}.inv{background:var(--tint);border-radius:16px;padding:22px;margin-block:0 56px!important}.inv p{margin-top:6px}</style><style>.hp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#1c0b20d9,#1c0b2080 45%,#1c0b2000 75%)}.hero .in{z-index:1}.pic img{width:100%;height:100%;object-fit:cover;display:block}.cr{padding-block:0 40px!important;font-size:14px;color:var(--soft)}.cr a{color:inherit}</style><style>.ret{display:table;color:#fff;font-weight:700;padding:6px 0;margin-bottom:14px;text-underline-offset:4px}</style><link rel="canonical" href="https://gctrail.be/calendrier.html"></head><body data-voir="1">
+<header class="hero">
+<img class="hp" src="photos/route.jpg" alt="Une petite route au bord de l'eau, vue depuis la moto de Greg">
+<div class="in"><a class="ret" href="index.html">Retour au site</a><h1>Calendrier 2027 balade moto</h1><p class="next" id="next">Chargement des sorties…</p><button class="go" id="add">Proposer une sortie</button></div>
+</header>
+<nav class="year"><div class="in"><div class="months" id="months"></div><p class="key">Un point par sortie. <span id="kj">Jaune : tu participes.</span> Touche un mois pour y aller.</p></div></nav>
+<div class="bar"><div class="in" id="bar"><button class="chip" data-f="all" aria-pressed="true">Toutes</button><button class="chip" data-f="todo" aria-pressed="false">À répondre</button><button class="chip" data-f="mine" aria-pressed="false">Où je vais</button><button class="me" id="me">Choisir mon prénom</button></div></div>
+<main class="in" id="list"></main>
+<section class="in" id="inv" hidden><div class="inv"><h2>Envie de rouler avec nous ?</h2><p>Envoie un mail à <a href="mailto:greg@gctrail.be" style="color:inherit;font-weight:700">greg@gctrail.be</a>, en disant quelle sortie te tente.</p></div></section>
+<section class="in cr"><p>Autres photos : Greg. Certaines montrent la région, pas la sortie elle-même.</p><p>Photos du programme, recadrées, via Wikimedia Commons : <a href="https://commons.wikimedia.org/wiki/File:Cap_Blanc-Nez_(vu_de_la_plage).jpg" target="_blank" rel="noopener">Cap Blanc-Nez</a> par JackyM59 (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Vignes_(vue_sur_la_Marne_depuis_Hautvillers.51)_Cl.J.Weber04_(23677661455).jpg" target="_blank" rel="noopener">Hautvillers</a> par INRA DIST from France (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Beaune.-_les_vignobles_de_la_c%C3%B4te_de_Beaune_(21).JPG" target="_blank" rel="noopener">Beaune</a> par Pierre André (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Route_des_Cr%C3%AAtes_Vogesenkammstra%C3%9Fe_01.jpg" target="_blank" rel="noopener">Route des Crêtes</a> par Zairon (<a href="https://creativecommons.org/licenses/by-sa/4.0" target="_blank" rel="noopener">CC BY-SA 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Col_du_Galibier,_France_(7956853528).jpg" target="_blank" rel="noopener">Col du Galibier</a> par Robbie Shade (<a href="https://creativecommons.org/licenses/by/2.0" target="_blank" rel="noopener">CC BY 2.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Meuse,_in_the_french_ardennes.JPG" target="_blank" rel="noopener">Laifour</a> par Donar Reiskoffer (<a href="https://creativecommons.org/licenses/by/3.0" target="_blank" rel="noopener">CC BY 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Cath%C3%A9drale_Notre-Dame_de_Laon,_vue_de_loin.jpg" target="_blank" rel="noopener">Laon</a> par Coyau (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>), <a href="https://commons.wikimedia.org/wiki/File:0_Bouillon_-_Ch%C3%A2teau-fort_et_pont_sur_la_Semois_(1).JPG" target="_blank" rel="noopener">Bouillon</a> par Jean-Pol GRANDMONT (<a href="https://creativecommons.org/licenses/by-sa/3.0" target="_blank" rel="noopener">CC BY-SA 3.0</a>). Les autres photos sont de Greg.</p></section><section class="crew in"><h2>La bande</h2><div class="riders" id="riders"></div></section>
+<section class="club" id="discussion"><div class="in two"><div><h2>On s'organise ici</h2><p class="l">Pour tout ce qui ne concerne pas une seule sortie : hôtels, départs, matériel. Pour une sortie précise, écris sous sa carte.</p><p class="l" id="news"></p></div>
+<div class="box"><div class="msgs" id="gm"></div><form class="say" data-r=""><textarea id="t-general" rows="2" maxlength="1500" aria-label="Ton message" placeholder="Ton message"></textarea><button class="send">Envoyer</button></form></div></div></section>
+<dialog id="dc"><h2>Bienvenue</h2><form id="fc"><p>Ce calendrier est réservé à notre groupe de motards. Entre le code reçu avec le lien.</p><label>Code du groupe<input id="c-c" autocomplete="off" autocapitalize="none" spellcheck="false"></label><p class="warn" id="ce" role="status"></p><div class="act"><button class="send">Entrer</button></div></form></dialog>
+<dialog id="df" aria-label="Fiche de la balade"></dialog>
+<dialog id="dw"><h2>Qui es-tu ?</h2><div class="pick" id="pick"></div><form id="fw" style="margin-top:16px"><label>Pas dans la liste ? Inscris ton prénom<input id="wn" maxlength="24" autocomplete="off"></label><div class="act"><button type="button" class="lk" data-x>Fermer</button><button class="send">M'inscrire</button></div></form></dialog>
+<dialog id="dp"><h2>Mon profil</h2><form id="fp"><div class="ph"><span id="pv"></span><label id="pl">Ta photo ou ton logo (carré de préférence)<input id="p-f" type="file" accept="image/*"></label></div><label>Prénom<input id="p-n" required maxlength="24" autocomplete="off"></label><label>Ma moto<input id="p-m" maxlength="40" autocomplete="off" placeholder="Marque et modèle"></label><div class="act"><button type="button" class="lk" id="sw">Changer de personne</button><button type="button" class="lk" data-x>Annuler</button><button class="send" id="ps">Enregistrer</button></div></form></dialog>
+<dialog id="dr"><h2 id="rt">Proposer une sortie</h2><form id="fr"><label>Nom de la sortie<input id="r-t" required maxlength="60"></label><div class="d2"><label>Du<input id="r-du" type="date"></label><label>Au<input id="r-au" type="date"></label></div><p class="meta">Pas encore de date ? Laisse vide.</p><label>Décor<select id="r-k"><option value="montagne">Montagne</option><option value="foret">Forêt</option><option value="mer">Mer</option><option value="vigne">Vignes</option><option value="plaine">Campagne</option><option value="trial">Tout-terrain</option><option value="salon">Salon</option></select></label><label>Infos<textarea id="r-n" rows="3" maxlength="400"></textarea></label><div class="act"><button type="button" class="lk" id="rd" hidden>Supprimer</button><button type="button" class="lk" data-x>Annuler</button><button class="send">Enregistrer</button></div></form></dialog>
+<div id="toast" role="status" hidden></div>
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const M=['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'],m3=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'],J=['dim.','lun.','mar.','mer.','jeu.','ven.','sam.'];
+const ls={g(k){try{return localStorage.getItem('moto-'+k)}catch{return null}},s(k,v){try{v==null||v===''?localStorage.removeItem('moto-'+k):localStorage.setItem('moto-'+k,v)}catch{}}};
+const D=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)},ok=s=>/^\d{4}-\d\d-\d\d$/.test(s||'');
+const voir=document.body.dataset.voir==='1';let pics={},code=ls.g('code')||'',ver=null;
+const call=(op,arg)=>new Promise((o,n)=>google.script.run.withSuccessHandler(s=>{const x=JSON.parse(s);x.err?n({code:x.err}):o(x)}).withFailureHandler(e=>n({code:'unavailable',message:String(e)})).api(code,op,JSON.stringify(arg??null)));
+const subs={},docs={};let got=new Set,busy=0;
+const tell=()=>{for(const c in subs){const d=Object.keys(docs).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.slice(c.length+1),data:()=>docs[k]}));subs[c]({docs:d,empty:!d.length,metadata:{fromCache:false}})}};
+const pull=async()=>{const x=await call('all',ver);if(x.same)return;ver=x.v;for(const k in docs)delete docs[k];Object.assign(docs,x.docs);tell();
+const w=[...new Set(Object.values(people).map(p=>p.a).filter(a=>a&&!pics[a]&&!got.has(a)))];if(w.length){w.forEach(a=>got.add(a));try{Object.assign(pics,(await call('pics',w)).pics);paint2()}catch(e){w.forEach(a=>got.delete(a));console.warn(e)}}};
+const wr=async(kind,path,data)=>{busy++;try{await call('write',{kind,path,data})}finally{busy--}await pull()};
+const cloud={doc:p=>({set:d=>wr('set',p,d),update:d=>wr('update',p,d),delete:()=>wr('delete',p)}),collection:c=>({onSnapshot(f){subs[c]=f}})};
+const store={async upload(b){const d=await new Promise((o,n)=>{const f=new FileReader;f.onload=()=>o(f.result);f.onerror=n;f.readAsDataURL(b)}),id='p'+uid();await call('pic',{id,d});pics[id]=d;return{id}}};
+let paint2=()=>{};
+let db,base={},trace={},fdb={},cur=null,ed=null,as=null,pic=null,rides=null,people={},msgs=[],me=ls.g('me'),filter='all',edit=null,after=null,seen=ls.g('seen'),open=new Set,tt;
+const toast=t=>{$('toast').textContent=t;$('toast').hidden=false;clearTimeout(tt);tt=setTimeout(()=>$('toast').hidden=true,5000)};
+const fail=e=>{console.warn(e);if(e?.code==='code')return ask("Le code du groupe a changé.");toast(e?.code==='full'?'Pas enregistré : le calendrier est plein. Préviens Greg.':e?.code==='invalid_argument'?"Pas enregistré : le texte est trop long ou incomplet.":"Pas enregistré : la connexion ne répond pas. Réessaie dans un instant.")};
+const nm=i=>people[i]?.name||'Quelqu\'un',vote=(p,r)=>people[p]?.v?.[r];
+const av=(p,src)=>{const a=people[p]?.a,u=src||(/^data:image\/(jpeg|png|webp);base64,[\w+/=]+$/.test(pics[a]||'')?pics[a]:'');return u?`<img class="av" src="${esc(u)}" alt="">`:`<span class="av" aria-hidden="true">${esc((people[p]?.name||'?')[0].toUpperCase())}</span>`};
+const PH={mer:'v-mer',dunkerque:'v-mer',champagne:'v-champ',bourgogne:'v-bourg',vosges:'v-vosges',alpes:'v-alp10',semoy:'v-semoy',meuse:'v-semoy',thierache:'v-thier',argonne:'v-argonne'},PK={mer:'lac',vigne:'vignes',montagne:'a-jura1',foret:'route',plaine:'a-jura2',trial:'a-camping',salon:'a-ktm'},ph=r=>PH[r.id]||PK[r.k]||'a-jura2';
+const S={
+montagne:'<rect width="340" height="150" fill="#ff9a6b"/><circle cx="250" cy="52" r="26" fill="#ffe3a0"/><path d="M0 120 70 50 120 92 190 24 260 96 300 66 340 100V150H0z" fill="#b83b5c"/><path d="M190 24 222 57 200 60 188 72 170 56 162 52zM70 50 91 68 74 72 58 62z" fill="#fff1ea"/><path d="M0 128C90 104 210 142 340 116V150H0z" fill="#5a1a4a"/>',
+mer:'<rect width="340" height="150" fill="#ffc48a"/><circle cx="236" cy="76" r="32" fill="#fff0c2"/><path d="M0 78H340V150H0z" fill="#2f7f93"/><path d="M200 88h72M212 99h48M222 110h30" stroke="#fff0c2" stroke-width="4" stroke-linecap="round"/><path d="M0 44 96 50 122 84 142 118 150 150H0z" fill="#fff4e6"/><path d="M0 34C40 32 70 40 98 50L104 60 0 52z" fill="#4c8a55"/><path d="M130 124C190 112 270 136 340 118V150H120z" fill="#205c70"/>',
+vigne:'<rect width="340" height="150" fill="#ffd08f"/><circle cx="280" cy="46" r="24" fill="#fff3cf"/><path d="M0 84C90 46 190 58 340 80V150H0z" fill="#8a9a3a"/><g stroke="#4f6420" stroke-width="7" stroke-dasharray="9 5"><path d="M168 66 40 150M184 65 130 150M200 66 218 150M216 68 306 150M236 71 380 140"/></g><path d="M226 66V46l11-12 11 12v22z" fill="#fff4e6"/><path d="M222 48 237 28 252 48z" fill="#b83b5c"/>',
+foret:'<rect width="340" height="150" fill="#f6b08a"/><path d="M0 92C80 60 200 70 340 86V150H0z" fill="#7d9a6a"/><g fill="#2f6a4f"><path d="M150 124 172 48 194 124zM196 128 214 66 232 128zM236 122 262 38 288 122zM290 128 310 62 330 128z"/></g><g fill="#1f4a3a"><path d="M172 48 194 124H172zM262 38 288 122H262z"/></g><path d="M0 122C110 104 230 134 340 116V150H0z" fill="#183a30"/>',
+plaine:'<rect width="340" height="150" fill="#ffb98e"/><circle cx="190" cy="66" r="28" fill="#fff0c2"/><path d="M0 84H340V150H0z" fill="#e0a13a"/><path d="M0 84C100 72 220 76 340 86V100H0z" fill="#8a9a3a"/><path d="M196 84 150 150H300L212 84z" fill="#4a2745"/><path d="M204 88 224 150" stroke="#fff" stroke-width="4" stroke-dasharray="10 9"/><g fill="#1f4a3a"><ellipse cx="284" cy="72" rx="9" ry="24"/><ellipse cx="308" cy="76" rx="8" ry="20"/></g>',
+trial:'<rect width="340" height="150" fill="#ffa36b"/><circle cx="268" cy="44" r="24" fill="#ffe3a0"/><path d="M0 110C70 60 130 120 200 82S300 60 340 90V150H0z" fill="#a4553a"/><path d="M130 150C160 116 210 120 220 100S280 84 270 74" fill="none" stroke="#e9b184" stroke-width="16"/><path d="M196 150 214 122 246 116 268 134 272 150zM290 150 304 130 328 128 340 144V150z" fill="#5b2c2c"/><path d="M214 122 246 116 238 134z" fill="#7d4640"/>',
+salon:'<rect width="340" height="150" fill="#5a1a4a"/><path d="M130 0 90 150H190zM230 0 190 150H300z" fill="#fff" opacity=".16"/><path d="M110 122H330V150H110z" fill="#d62b45"/><g transform="translate(160 62)" stroke="#fff" fill="none" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="42" r="15"/><circle cx="94" cy="42" r="15"/><path d="M16 42 40 20H72L94 42 78 4H88M40 20 60 42H72M14 14 40 20"/></g>'};
+const when=r=>{const a=D(r.du),b=D(r.au||r.du);return r.du===(r.au||r.du)?`${J[a.getDay()]} ${a.getDate()} ${M[a.getMonth()].toLowerCase()}`:`${J[a.getDay()]} ${a.getDate()} ${m3[a.getMonth()]} au ${J[b.getDay()]} ${b.getDate()} ${m3[b.getMonth()]}`};
+const borne=r=>{if(!ok(r.du))return['?','sans date'];const a=D(r.du),b=D(r.au||r.du);return[+a===+b?a.getDate():a.getDate()+'-'+b.getDate(),a.getMonth()===b.getMonth()?m3[a.getMonth()]:m3[a.getMonth()]+' '+m3[b.getMonth()]]};
+const clash=r=>ok(r.du)?rides.filter(x=>x.id!==r.id&&ok(x.du)&&x.du<=(r.au||r.du)&&(x.au||x.du)>=r.du):[];
+const gcal=r=>{const e=D(r.au||r.du);e.setDate(e.getDate()+1);const z=n=>String(n).padStart(2,'0');return'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Moto : '+r.t)+'&dates='+r.du.replaceAll('-','')+'/'+e.getFullYear()+z(e.getMonth()+1)+z(e.getDate())+'&details='+encodeURIComponent(r.n||'')};
+function card(r){const[b1,b2]=borne(r),c=clash(r),days=ok(r.du)?Math.round((D(r.au||r.du)-D(r.du))/864e5)+1:0;
+return`<article class="card" data-c="${esc(r.id)}"><div class="pic" data-pic><img src="photos/${ph(r)}.jpg" alt="" loading="lazy"><div class="borne ${r.by==='bernard'?'b2':''}"><b>${esc(nm(r.by).slice(0,10))}</b><strong>${b1}</strong><span>${b2}</span></div>${pics[people[r.by]?.a]?av(r.by):''}</div>
+<div class="body"><h3><button data-see>${esc(r.t)}</button></h3><p class="meta">${days?`${when(r)}, ${days} jour${days>1?'s':''}. `:''}${esc(r.n)}</p>${r.q?'<p class="warn">Date à vérifier</p>':''}${c.length?`<p class="warn">En même temps que : ${c.map(x=>esc(x.t)).join(', ')}</p>`:''}
+<button class="see" data-see></button>
+<div class="vote" role="group" aria-label="Ta réponse"><button data-v="o">Je participe</button><button data-v="p">Peut-être</button><button data-v="n">Pas possible</button></div><div class="who"></div>
+<div class="row"><button class="lk" data-talk></button>${ok(r.du)?`<a class="lk" href="${esc(gcal(r))}" target="_blank" rel="noopener">Mon agenda</a>`:''}<button class="lk" data-edit>Modifier</button></div>
+<div class="talk" hidden><div class="msgs"></div><form class="say" data-r="${esc(r.id)}"><textarea id="t-${esc(r.id)}" rows="1" maxlength="1500" aria-label="Commentaire sur ${esc(r.t)}" placeholder="Ton commentaire"></textarea><button class="send">Envoyer</button></form></div></div></article>`}
+function build(){const act=document.activeElement?.id,g={};rides.forEach(r=>(g[ok(r.du)?r.du.slice(0,7):'z']??=[]).push(r));
+$('list').innerHTML=Object.keys(g).sort().map(k=>`<section class="month" id="m-${k}"><h2>${k==='z'?'Idées sans date':M[+k.slice(5)-1]+(k.startsWith('2027')?'':' '+k.slice(0,4))}</h2><div class="grid">${g[k].sort((a,b)=>(a.du||'').localeCompare(b.du||'')||a.t.localeCompare(b.t)).map(card).join('')}</div></section>`).join('')+'<p class="none" id="none" hidden></p>';
+document.querySelectorAll('textarea[id^=t-]').forEach(t=>{t.value=ls.g('d-'+t.id)||t.value});if(act?.startsWith('t-'))$(act)?.focus();fresh()}
+const mhtml=l=>l.map(m=>`<div class="msg">${av(m.p)}<div><b>${esc(nm(m.p))}</b><time>${esc(new Date(m.at).toLocaleString('fr-BE',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}))}</time>${m.p===me?`<button data-del="${esc(m.id)}">Effacer</button>`:''}<p>${esc(m.x)}</p></div></div>`).join('');
+const put=(el,h)=>{if(el._h!==h){el._h=h;el.innerHTML=h;return true}};
+const pub=i=>{const r=rides.find(x=>x.id===i);return r?.nb||r?.g?`<div class="meta">${[r.g?'<b>Greg y participe.</b>':'',r.nb?`${r.nb} participant${r.nb>1?'s':''}.`:''].join(' ')}</div>`:''};
+const mine=i=>!!me&&(me==='greg'||rides?.find(x=>x.id===i)?.by===me);
+function fresh(){if(!rides)return;let shown=0;
+document.querySelectorAll('.card').forEach(c=>{const id=c.dataset.c,v=me&&vote(me,id);c.querySelectorAll('[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));
+const fk=F(id),fb=bud(fk);put(c.querySelector('.see'),full(fk)?`<span>Voir la fiche${fb?`<br><small>${eur(fb)} par personne</small>`:''}</span><span aria-hidden="true">›</span>`:mine(id)?'<span>Ajouter des infos</span><span aria-hidden="true">+</span>':'<span>Voir la fiche</span><span aria-hidden="true">›</span>');c.querySelector('[data-edit]').hidden=!mine(id);
+const by=x=>Object.keys(people).filter(p=>vote(p,id)===x).map(p=>`<span>${av(p)}${esc(nm(p))}</span>`);
+put(c.querySelector('.who'),[['o','Présents'],['p','Peut-être'],['n','Pas possible']].map(([k,l])=>by(k).length?`<div class="${k}"><b>${l} (${by(k).length}) </b>${by(k).join('')}</div>`:'').join('')||(voir?pub(id):'<div class="meta">Personne n\'a encore répondu.</div>'));
+const l=msgs.filter(m=>m.r===id),box=c.querySelector('.msgs');c.querySelector('[data-talk]').textContent=l.length?`${l.length} commentaire${l.length>1?'s':''}`:'Commenter';c.querySelector('.talk').hidden=!open.has(id);if(put(box,mhtml(l)))box.scrollTop=1e6;
+const s=filter==='all'||(filter==='todo'?!v:v==='o');c.hidden=!s;shown+=s});
+document.querySelectorAll('.month').forEach(s=>s.hidden=!s.querySelector('.card:not([hidden])'));
+$('none').hidden=!!shown;$('none').textContent=!rides.length?'Aucune sortie pour le moment. Propose la première.':filter==='todo'?'Tu as répondu à tout.':'Tu ne participes encore à aucune sortie.';
+const G=msgs.filter(m=>!m.r);if(put($('gm'),mhtml(G)||'<p class="meta">Pas encore de message. Lance la discussion.</p>'))$('gm').scrollTop=1e6;
+put($('me'),me&&people[me]?`${av(me)}${esc(nm(me))}`:'Choisir mon prénom');
+put($('riders'),Object.keys(people).sort((a,b)=>nm(a).localeCompare(nm(b))).map(p=>{const n=rides.filter(r=>vote(p,r.id)==='o').length;return`<div>${av(p)}<b>${esc(nm(p))}</b><p>${esc(people[p].m||'')}</p><p>${n} sortie${n>1?'s':''}</p></div>`}).join(''));
+const ms={};rides.filter(r=>ok(r.du)&&r.du.startsWith('2027')).forEach(r=>(ms[+r.du.slice(5,7)]??=[]).push(voir?r.g:me&&vote(me,r.id)==='o'));
+put($('months'),m3.map((n,i)=>`<button data-m="${i+1}" ${ms[i+1]?'':'disabled'} aria-label="${M[i]}, ${ms[i+1]?.length||0} sorties">${n}<i>${(ms[i+1]||[]).map(o=>`<u class="${o?'o':''}"></u>`).join('')}</i></button>`).join(''));
+const n=new Date,t=new Date(n.getFullYear(),n.getMonth(),n.getDate()),x=rides.filter(r=>ok(r.du)&&D(r.au||r.du)>=t).sort((a,b)=>a.du.localeCompare(b.du))[0];
+if(x){const d=Math.round((D(x.du)-t)/864e5);put($('next'),`Prochaine date : <b>${esc(x.t)}</b>, ${when(x)}, ${d<1?"c'est maintenant":d===1?'demain':`dans ${d} jours`}.`)}else put($('next'),voir?'Aucune sortie à venir pour le moment.':'Aucune sortie à venir. Propose la prochaine.');
+const nw=seen?msgs.filter(m=>m.at>seen&&m.p!==me):[];put($('news'),nw.length?`<b>${nw.length} nouveau${nw.length>1?'x':''} message${nw.length>1?'s':''}</b> depuis ta dernière visite : ${[...new Set(nw.map(m=>m.r?rides.find(r=>r.id===m.r)?.t||'sortie supprimée':'discussion générale'))].map(esc).join(', ')}.`:'')}
+const F=i=>fdb[i]||base[i]||{},num=x=>+String(x??'').replace(/[^\d.,]/g,'').replace(',','.')||0,sp=n=>Math.round(n).toLocaleString('fr-BE'),L=s=>String(s||'').split('\n').map(x=>x.trim()).filter(Boolean);
+const bud=f=>f.b?.length?f.b.reduce((s,x)=>[s[0]+num(x.a),s[1]+(num(x.z)||num(x.a))],[0,0]):null,eur=b=>b[0]===b[1]?`${sp(b[0])} €`:`${sp(b[0])} à ${sp(b[1])} €`,full=f=>!!(f.e?.length||f.h?.length||f.b?.length||f.c||f.i||f.r||f.u||f.vu);
+const C=['#e0452f','#2f7fd6','#1d9a5b','#a052d6','#d98200','#d63b8f','#1797a6','#7a8a1f','#8a5a3c','#5967d8'];
+function map(id){const T=trace[id];if(!T)return'';const P=T.flatMap(d=>d.g.filter((_,i)=>i%2===0).map((a,i)=>[a,d.g[2*i+1]])),la=P.map(p=>p[0]),lo=P.map(p=>p[1]),k=Math.cos((Math.min(...la)+Math.max(...la))/2*Math.PI/180);
+const x0=Math.min(...lo)*k,x1=Math.max(...lo)*k,y0=Math.min(...la),y1=Math.max(...la),s=Math.min(640/(x1-x0),500/(y1-y0)),W=Math.max((x1-x0)*s,340)+180,H=(y1-y0)*s+50,ox=(W-(x1-x0)*s)/2,X=o=>(ox+(o*k-x0)*s).toFixed(1),Y=a=>(25+(y1-a)*s).toFixed(1);const seen=[],lab=[];
+T.forEach((d,n)=>{for(let i=0;i<d.v.length;i+=3){const last=i===d.v.length-3,x=+X(d.v[i+1]),y=+Y(d.v[i]);lab.push([last&&n<T.length-1?0:1,x,y,d.v[i+2]])}});
+const txt=lab.sort((a,b)=>a[0]-b[0]).map(([p,x,y,t])=>{const w=t.length*7.5,l=x>W*.62,a=l?x-w-8:x+8,o=seen.some(q=>a<q[0]+q[2]&&a+w>q[0]&&Math.abs(y-q[1])<15);if(o)return p?'':`<circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#2a1430" stroke-width="3"/>`;if(a<0||a+w>W)return'';seen.push([a,y,w]);return`<circle cx="${x}" cy="${y}" r="${p?3:6}" fill="${p?'currentColor':'#fff'}" ${p?'':'stroke="#2a1430" stroke-width="3"'}/><text x="${l?x-8:x+8}" y="${y+4}" ${l?'text-anchor="end"':''} ${p?'opacity=".75"':''}>${esc(t)}</text>`}).join('');
+return`<section><h3>Le tracé</h3><div class="map"><svg viewBox="0 0 ${W.toFixed(0)} ${H.toFixed(0)}" role="img" aria-label="Tracé de la balade, une couleur par jour">${T.map((d,n)=>`<polyline fill="none" stroke="${C[n%10]}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" points="${d.g.filter((_,i)=>i%2===0).map((a,i)=>X(d.g[2*i+1])+','+Y(a)).join(' ')}"/>`).join('')}${txt}</svg></div><p class="meta">Une couleur par jour, comme les étapes ci-dessous. Ronds blancs : les nuits.</p></section>`}
+function view(){const r=rides?.find(x=>x.id===cur);if(!r)return $('df').close();const f=F(cur),b=bud(f),km=(f.e||[]).reduce((s,e)=>s+num(e.km),0),mx=Math.max(1,...(f.b||[]).map(x=>num(x.z)||num(x.a))),hs=f.h||[],left=hs.filter(x=>!x.ok).length;
+const q=[km&&[sp(km)+' km','au total'],f.e?.length&&[f.e.length+(f.e.length>1?' étapes':' étape'),km?sp(km/f.e.length)+' km par jour en moyenne':''],b&&[eur(b),'par personne, estimé'],hs.length&&[left?`${left} sur ${hs.length}`:'Tout est réservé',left?'nuits à réserver':'pour les nuits']].filter(Boolean);
+$('df').innerHTML=`<div class="pic"><img src="photos/${ph(r)}.jpg" alt="" loading="lazy"><button class="x" data-x>Fermer</button></div><div class="fi"><div><h2>${esc(r.t)}</h2><p class="meta">${ok(r.du)?when(r)+'. ':'Sans date. '}${voir?'':`Proposé par ${esc(nm(r.by))}.`}${f.vu?' '+esc(f.vu)+'.':''}</p></div>
+${q.length?`<div class="nums">${q.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join('')}</div>`:''}
+${full(f)?'':`<p>${esc(r.n)||''}</p><p>${voir?'Les détails arriveront plus tard.':"Pas encore de détails. Ajoute les étapes, les hôtels, le carburant, le budget ou le lien de l'organisateur."}</p>`}
+${f.r?`<section><h3>Rendez-vous</h3><p style="white-space:pre-line">${esc(f.r)}</p></section>`:''}
+${map(cur)}
+${f.e?.length?`<section><h3>Les étapes</h3><div class="et">${f.e.map((e,i)=>`<div style="--c:${C[i%10]}"><div class="k"><b>${esc(e.j)}</b><b>${num(e.km)?sp(num(e.km))+' km':''}</b></div>${e.h?`<p class="meta">${esc(e.h)} de route, sans les pauses</p>`:''}<p>${esc(e.p)}</p><p class="meta">${esc(e.s)}</p></div>`).join('')}</div></section>`:''}
+${hs.length?`<section><h3>Les hôtels</h3><div class="ho">${hs.map((x,i)=>`<div><div><span class="meta">${esc(x.j)}</span><br><b>${esc(x.n)}</b>${x.d?`<p class="meta">${esc(x.d)}</p>`:''}</div><button class="bk" data-bk="${i}" ${mine(cur)?'':'disabled '}aria-pressed="${!!x.ok}">${x.ok?'Réservé':'À réserver'}</button></div>`).join('')}</div>${mine(cur)?'<p class="meta" style="margin-top:12px">Touche « À réserver » quand la réservation est faite.</p>':''}</section>`:''}
+${L(f.c).length?`<section><h3>Le carburant</h3><ul>${L(f.c).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
+${b?`<section><h3>Le budget par personne</h3><div class="bu">${f.b.map(x=>`<div><span>${esc(x.l)}</span><span>${eur([num(x.a),num(x.z)||num(x.a)])}</span><i style="width:${Math.min(100,(num(x.z)||num(x.a))/mx*100)}%"></i></div>`).join('')}<div class="t"><span>Total</span><span>${eur(b)}</span></div></div></section>`:''}
+${L(f.i).length?`<section><h3>À savoir</h3><ul>${L(f.i).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></section>`:''}
+${String(f.u||'').startsWith('https:/'+'/')?`<section><h3>Lien</h3><p style="overflow-wrap:anywhere"><a href="${esc(f.u)}" target="_blank" rel="noopener" style="color:var(--hot)">${esc(f.u)}</a></p></section>`:''}
+<div class="act foot">${mine(cur)?'':`<p class="meta" style="margin-right:auto">${esc(nm(r.by))} complète cette fiche.</p>`}<button class="lk" data-tk>Commenter</button>${mine(cur)?'<button class="send" data-fe>Compléter la fiche</button>':''}</div></div>`}
+const COL={e:['Les étapes','Ajouter une étape',[['j','Jour','w2'],['km','Kilomètres','w2'],['h','Temps de route','w2'],['p','Par où on passe','w6',2],['s','Pauses et adresses','w6',4]]],h:['Les hôtels','Ajouter un hôtel',[['j','Nuit du','w2'],['n','Hôtel, adresse, téléphone','w4'],['d','Prix, resto, parking','w6',2]]],b:['Le budget par personne','Ajouter un poste',[['l','Poste','w2'],['a','De (€)','w2'],['z','À (€)','w2']]]};
+const fld=(id,l,w,n,v)=>`<label class="${w}">${l}${n?`<textarea id="${id}" rows="${n}" maxlength="3000">${esc(v)}</textarea>`:`<input id="${id}" maxlength="300" value="${esc(v)}">`}</label>`;
+function editor(){const r=rides.find(x=>x.id===cur);$('df').innerHTML=`<form class="fi ed" id="fe"><div><h2>${esc(r.t)}</h2><p class="meta">Remplis ce que tu sais. Tout est facultatif.</p></div>${fld('q-vu','En bref','',0,ed.vu)}${fld('q-r','Rendez-vous : lieu et heure de départ','',2,ed.r)}
+${Object.entries(COL).map(([k,[t,a,c]])=>`<fieldset><legend>${t}</legend>${ed[k].map((x,i)=>`<div class="r">${c.map(([n,l,w,z])=>fld(`q-${k}-${i}-${n}`,l,w,z,x[n])).join('')}<button type="button" class="lk" data-rm="${k}-${i}">Retirer</button></div>`).join('')}<button type="button" class="chip" data-ad="${k}">${a}</button></fieldset>`).join('')}
+${fld('q-c','Carburant (une station par ligne)','',5,ed.c)}${fld('q-i','À savoir (une info par ligne)','',5,ed.i)}${fld('q-u','Lien vers le site ou la trace (https://…)','',0,ed.u)}<div class="act foot"><button type="button" class="lk" data-fx>Annuler</button><button class="send">Enregistrer</button></div></form>`}
+const norm=f=>{const o={vu:'',r:'',c:'',i:'',u:'',...JSON.parse(JSON.stringify(f))};for(const k in COL)o[k]=o[k]||[];return o};
+const sigf=f=>JSON.stringify(norm(f)),fsave=(i,f)=>save(()=>db.doc('fiches/'+i).set(f));
+function see(i){cur=i;ed=null;view();$('df').showModal();$('df').scrollTop=0}
+function who(cb){after=cb||null;put($('pick'),Object.keys(people).sort((a,b)=>nm(a).localeCompare(nm(b))).map(p=>`<button type="button" data-p="${esc(p)}">${esc(nm(p))}</button>`).join(''));$('dw').showModal()}
+function iam(p){me=p;ls.s('me',p);$('dw').close();fresh();const f=after;after=null;f?.()}
+const need=f=>{if(!db||!rides)return toast('Le calendrier se charge encore.');me&&people[me]?f():who(f)};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+let q=Promise.resolve();const save=f=>q=q.then(f).catch(fail);
+function prof(){pic=null;$('p-f').value='';$('p-n').value=nm(me);$('p-m').value=people[me].m||'';$('pl').hidden=!as;$('pv').innerHTML=av(me);$('ps').disabled=false;$('dp').showModal()}
+async function crop(f){const i=await createImageBitmap(f),s=Math.min(i.width,i.height),c=document.createElement('canvas');c.width=c.height=200;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,200,200);g.drawImage(i,(i.width-s)/2,(i.height-s)/2,s,s,0,0,200,200);for(let q=.85;;q-=.12){const b=await new Promise(o=>c.toBlob(o,'image/jpeg',q));if(b.size<12000||q<.3)return b}}
+document.addEventListener('change',async e=>{if(e.target.id!=='p-f')return;const f=e.target.files[0];if(!f)return;try{pic=await crop(f);$('pv').innerHTML=av(me,URL.createObjectURL(pic))}catch{pic=null;e.target.value='';toast("Cette photo ne s'ouvre pas. Essaie en JPEG ou PNG.")}});
+function form(r){edit=r||null;const d=r?null:JSON.parse(ls.g('new')||'null');$('rt').textContent=r?'Modifier la sortie':'Proposer une sortie';$('rd').hidden=!r;$('rd').textContent='Supprimer';for(const k of['t','du','au','k','n'])$('r-'+k).value=(r||d)?.[k]||(k==='k'?'montagne':'');$('dr').showModal()}
+const val=()=>Object.fromEntries(['t','du','au','k','n'].map(k=>[k,$('r-'+k).value.trim()]));
+let ed_b='';const keep=()=>ls.s('f-'+cur,JSON.stringify({b:ed_b,d:ed}));
+$('df').addEventListener('close',()=>{cur=null;ed=null});
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b){const p=e.target.closest('[data-pic]');if(p)see(p.closest('.card').dataset.c);return}const c=b.closest('.card'),id=c?.dataset.c,x=b.dataset;
+if('see'in x)return see(id);
+if('bk'in x)return need(()=>{if(!mine(cur))return;const f=norm(F(cur));f.h[x.bk].ok=!f.h[x.bk].ok;fsave(cur,f)});
+if('fe'in x)return need(()=>{if(!mine(cur))return;const o=F(cur),d=JSON.parse(ls.g('f-'+cur)||'null');ed=d&&d.b===sigf(o)?d.d:norm(o);ed_b=sigf(o);editor();$('df').scrollTop=0});
+if('fx'in x){ls.s('f-'+cur,null);ed=null;view();return $('df').scrollTop=0}
+if('tk'in x){const i=cur;$('df').close();filter='all';document.querySelectorAll('[data-f]').forEach(o=>o.setAttribute('aria-pressed',o.dataset.f==='all'));open.add(i);fresh();return $('t-'+i)?.focus()}
+if(x.ad){ed[x.ad].push(x.ad==='h'?{ok:false}:{});editor();return $(`q-${x.ad}-${ed[x.ad].length-1}-${COL[x.ad][2][0][0]}`).focus()}
+if(x.rm){const[k,i]=x.rm.split('-');ed[k].splice(i,1);keep();return editor()}
+if(x.v)need(()=>{const v=vote(me,id)===x.v?'':x.v,p=me;save(()=>db.doc('people/'+p).update({v:{[id]:v}}))});
+else if('talk'in x){open.has(id)?open.delete(id):open.add(id);fresh();if(open.has(id))c.querySelector('textarea').focus()}
+else if('edit'in x)need(()=>mine(id)&&form(rides.find(r=>r.id===id)));
+else if(x.del){if(b.textContent==='Effacer')b.textContent='Sûr ? Effacer';else save(()=>db.doc('msgs/'+x.del).delete())}
+else if(x.f){filter=x.f;const go=()=>{document.querySelectorAll('[data-f]').forEach(o=>o.setAttribute('aria-pressed',o.dataset.f===filter));fresh()};filter==='all'?go():need(go)}
+else if(x.m){filter='all';document.querySelectorAll('[data-f]').forEach(o=>o.setAttribute('aria-pressed',o.dataset.f==='all'));fresh();$('m-2027-'+x.m.padStart(2,'0'))?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+else if(x.p)iam(x.p);else if('x'in x)b.closest('dialog').close();
+else if(b.id==='me'){if(!rides)return;me&&people[me]?prof():who()}else if(b.id==='sw'){$('dp').close();who()}else if(b.id==='add')need(()=>form());
+else if(b.id==='rd'){if(b.textContent==='Supprimer')b.textContent='Sûr ? Supprimer';else{const i=edit.id;$('dr').close();save(async()=>{await db.doc('rides/'+i).delete();await db.doc('fiches/'+i).delete()})}}});
+document.addEventListener('input',e=>{const t=e.target;if(t.id.startsWith('q-')){const[,k,i,n]=t.id.split('-');n?ed[k][i][n]=t.value:ed[k]=t.value;return keep()}if(t.id.startsWith('t-'))ls.s('d-'+t.id,t.value);else if(t.closest('#fr')&&!edit)ls.s('new',JSON.stringify(val()))});
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;
+if(f.id==='fw'){const n=$('wn').value.trim();if(!n)return;const h=Object.keys(people).find(p=>nm(p).toLowerCase()===n.toLowerCase());$('wn').value='';if(h)return iam(h);const p=uid();save(async()=>{await db.doc('people/'+p).set({name:n,v:{}});people[p]??={name:n,v:{}};iam(p)})}
+else if(f.id==='fe'){const d=ed,i=cur;d.u=d.u.trim();if(d.u&&!d.u.startsWith('https:/'+'/'))return toast('Le lien doit commencer par https://');for(const k in COL)d[k]=d[k].filter(o=>COL[k][2].some(c=>String(o[c[0]]??'').trim()));
+if(sigf(F(i))!==ed_b&&!f._w){f._w=1;return toast("Quelqu'un a modifié cette fiche entre-temps. Enregistre encore une fois pour garder ta version.")}
+save(async()=>{await db.doc('fiches/'+i).set(d);ls.s('f-'+i,null);if(cur===i){ed=null;view();$('df').scrollTop=0}toast('Fiche enregistrée.')})}
+else if(f.id==='fp'){const n=$('p-n').value.trim(),p=me,b=pic;if(!n)return;if(Object.keys(people).some(k=>k!==p&&nm(k).toLowerCase()===n.toLowerCase()))return toast('Ce prénom est déjà pris. Ajoute une initiale.');$('ps').disabled=true;const d={name:n,m:$('p-m').value.trim()};
+save(async()=>{try{if(b)d.a=(await as.upload(b)).id;await db.doc('people/'+p).update(d);$('dp').close();toast('Profil enregistré.')}catch(x){if(x?.code==='unsupported_type')toast(x.message);else throw x}finally{$('ps').disabled=false}})}
+else if(f.id==='fr'){const v=val();if(!v.du)v.au='';else if(!v.au)v.au=v.du;if(v.au<v.du)return toast('La date de fin est avant le début.');const o=edit;$('dr').close();
+if(o)save(()=>db.doc('rides/'+o.id).update({...v,q:v.du===o.du&&v.au===o.au?!!o.q:false}));else save(async()=>{await db.doc('rides/'+uid()).set({...v,by:me,q:false});ls.s('new',null);toast('Sortie ajoutée.')})}
+else if(f.classList.contains('say')){const t=f.querySelector('textarea'),x=t.value.trim();if(!x)return;need(()=>{const p=me;t.value='';ls.s('d-'+t.id,null);q=q.then(()=>db.doc('msgs/'+uid()).set({r:f.dataset.r,p,x,at:new Date().toISOString()})).catch(er=>{t.value=x;ls.s('d-'+t.id,x);fail(er)})})}});
+const down=t=>{if(!rides)$('next').textContent=t};
+let last='';const paint=()=>{if(!rides)return;const s=JSON.stringify([rides,Object.keys(people).sort().map(p=>nm(p)+(people[p].a||'')+!!pics[people[p].a])]);if(s!==last){last=s;build()}else fresh();if(cur&&!ed){const y=$('df').scrollTop;view();$('df').scrollTop=y}};
+paint2=paint;const ask=t=>{$('ce').textContent=t||'';if(!$('dc').open)$('dc').showModal()};
+subs.rides=s=>{rides=s.docs.map(d=>({...d.data(),id:d.id}))};subs.people=s=>{people=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]))};subs.fiches=s=>{fdb=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]))};
+subs.msgs=s=>{msgs=s.docs.map(d=>({...d.data(),id:d.id})).sort((a,b)=>String(a.at).localeCompare(String(b.at)));ls.s('seen',new Date().toISOString());paint()};
+let on=false;async function start(){try{await pull();if(!on){on=true;db=cloud;as=store;if($('dc').open)$('dc').close();ls.s('code',code);if(!me||!people[me])who();const f=await call('files');base=f.base;trace=f.trace;paint()}}
+catch(e){if(e.code==='code'){const t=code;code='';ask(t?"Ce code n'est pas bon.":'')}else if(e.code==='wait')ask('Trop d\'essais. Réessaie dans dix minutes.');else{down('Le calendrier ne répond pas. Vérifie ta connexion et recharge la page.');if($('dc').open)$('ce').textContent='Pas de réponse. Réessaie.'}}}
+$('fc').addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();code=$('c-c').value.trim().toLowerCase();if(!code)return;$('ce').textContent='Un instant…';start()});
+$('dc').addEventListener('cancel',e=>e.preventDefault());
+const tick=()=>{if(on&&!busy&&!document.hidden)pull().catch(e=>console.warn(e))};setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
+if(voir){me=null;$('kj').textContent='Jaune : Greg y participe.';$('inv').hidden=false;call('public').then(x=>{people={greg:{name:'Greg'},x:{name:'Rando'}};base=x.base;rides=x.rides;paint()}).catch(e=>{console.warn(e);down('Le calendrier ne répond pas. Recharge la page.')})}
+else code?start():(down('Entre le code du groupe pour voir les sorties.'),ask());
+}</script></body></html>
