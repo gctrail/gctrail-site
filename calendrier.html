@@ -244,4 +244,4 @@ $('dc').addEventListener('cancel',e=>e.preventDefault());
 const tick=()=>{if(on&&!busy&&!document.hidden)pull().catch(e=>console.warn(e))};setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
 if(voir){me=null;$('kj').textContent='Jaune : Greg y participe.';$('inv').hidden=false;call('public').then(x=>{people={greg:{name:'Greg'},x:{name:'Rando'}};base=x.base;rides=x.rides;paint()}).catch(e=>{console.warn(e);down('Le calendrier ne répond pas. Recharge la page.')})}
 else code?start():(down('Entre le code du groupe pour voir les sorties.'),ask());
-}</script></body></html>
+}</script><script data-compteur>/(^|\.)gctrail\.be$/.test(location.hostname)&&fetch('https://script.google.com/macros/s/AKfycbykn3DL1tssrFxFqmBFwWpUByDjfpBGXchAxLV4qERZZ4KrzYqsPlXZWtz0spq-hYTiaw/exec',{method:'POST',mode:'no-cors',credentials:'omit',keepalive:true,body:JSON.stringify(['','visite',JSON.stringify('calendrier')])}).catch(()=>{})</script></body></html>
