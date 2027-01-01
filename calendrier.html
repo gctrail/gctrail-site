@@ -242,6 +242,8 @@ let on=false;async function start(){try{await pull();if(!on){on=true;db=cloud;as
 catch(e){if(e.code==='code'){const t=code;code='';ask(t?"Ce code n'est pas bon.":'')}else if(e.code==='wait')ask('Trop d\'essais. Réessaie dans dix minutes.');else{down('Le calendrier ne répond pas. Vérifie ta connexion et recharge la page.');if($('dc').open)$('ce').textContent='Pas de réponse. Réessaie.'}}}
 $('fc').addEventListener('submit',e=>{e.preventDefault();e.stopPropagation();code=$('c-c').value.trim().toLowerCase();if(!code)return;$('ce').textContent='Un instant…';start()});
 $('dc').addEventListener('cancel',e=>e.preventDefault());
+// Adresse avec #sortie (ex. calendrier.html#lyon) : ouvre la fiche directement.
+const hs=location.hash.slice(1);if(hs){const w=setInterval(()=>{if(rides&&last&&!document.querySelector('dialog[open]')){clearInterval(w);if(rides.some(r=>r.id===hs))see(hs)}},300)}
 const tick=()=>{if(on&&!busy&&!document.hidden)pull().catch(e=>console.warn(e))};setInterval(tick,30000);document.addEventListener('visibilitychange',tick);
 if(voir){me=null;$('kj').textContent='Jaune : Greg y participe.';$('inv').hidden=false;call('public').then(x=>{people={greg:{name:'Greg'},x:{name:'Rando'}};base=x.base;rides=x.rides;paint()}).catch(e=>{console.warn(e);down('Le calendrier ne répond pas. Recharge la page.')})}
 else code?start():(down('Entre le code du groupe pour voir les sorties.'),ask());
